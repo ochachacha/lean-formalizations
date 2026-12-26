@@ -190,9 +190,7 @@ private noncomputable def projectionAllPresheaves (K : SSet.{u}) :
     bisimplicialPresheafEquivalence.inverse ⋙ projectionSource K ≅
       bisimplicialPresheafEquivalence.inverse ⋙ projectionTarget K := by
   letI := coherentNerveAdjunction.{u}.leftAdjoint_preservesColimits
-  exact (Presheaf.uniqueExtensionAlongULiftYoneda.{u} _
-    (compareOnRepresentables K).symm) ≪≫
-    (Presheaf.uniqueExtensionAlongULiftYoneda.{u} _ (Iso.refl _)).symm
+  exact Functor.leftKanExtensionUniqueOfIso _ (𝟙 _) (compareOnRepresentables K) _ (𝟙 _)
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem projectionAllPresheaves_hom_app_uliftYoneda (K : SSet.{u})
@@ -203,25 +201,13 @@ private theorem projectionAllPresheaves_hom_app_uliftYoneda (K : SSet.{u})
   let S := bisimplicialPresheafEquivalence.inverse ⋙ projectionSource K
   let T := bisimplicialPresheafEquivalence.inverse ⋙ projectionTarget K
   let e := compareOnRepresentables K
-  let α := uliftYoneda.leftKanExtensionUnit (uliftYoneda ⋙ T)
-  let : S.IsLeftKanExtension e.inv :=
-    Presheaf.isLeftKanExtension_of_preservesColimits S e.symm
-  let : T.IsLeftKanExtension (𝟙 (uliftYoneda ⋙ T)) :=
-    Presheaf.isLeftKanExtension_of_preservesColimits T (Iso.refl (uliftYoneda ⋙ T))
-  have hS := S.descOfIsLeftKanExtension_fac_app e.inv _ α p
-  have hT := (uliftYoneda.leftKanExtension (uliftYoneda ⋙ T)).descOfIsLeftKanExtension_fac_app
-    α T (𝟙 _) p
-  rw [← cancel_epi (e.inv.app p)]
-  change e.inv.app p ≫
-      ((Presheaf.uniqueExtensionAlongULiftYoneda S e.symm).hom.app (uliftYoneda.obj p) ≫
-        (Presheaf.uniqueExtensionAlongULiftYoneda T (Iso.refl _)).inv.app (uliftYoneda.obj p)) =
-    e.inv.app p ≫ e.hom.app p
-  rw [← Category.assoc]
-  change (e.inv.app p ≫ (S.descOfIsLeftKanExtension e.inv _ α).app (uliftYoneda.obj p)) ≫
-      ((uliftYoneda.leftKanExtension (uliftYoneda ⋙ T)).descOfIsLeftKanExtension
-        α T (𝟙 _)).app (uliftYoneda.obj p) = e.inv.app p ≫ e.hom.app p
-  rw [hS, hT, e.inv_hom_id_app]
-  rfl
+  let α := 𝟙 (uliftYoneda ⋙ S)
+  let β := e.hom ≫ 𝟙 (uliftYoneda ⋙ T)
+  change (S.descOfIsLeftKanExtension α T β).app (uliftYoneda.obj p) = e.hom.app p
+  calc
+    _ = β.app p := (Category.id_comp _).symm.trans
+      (S.descOfIsLeftKanExtension_fac_app α T β p)
+    _ = _ := NatTrans.congr_app (Category.comp_id e.hom) p
 
 private theorem transportNaturality
     {C D : Type*} [Category* C] [Category* D] {F F' G G' : C ⥤ D}

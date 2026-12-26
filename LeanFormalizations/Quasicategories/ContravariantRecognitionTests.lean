@@ -2,6 +2,7 @@ module
 
 import LeanFormalizations.Quasicategories.ContravariantRecognition
 import LeanFormalizations.Quasicategories.EdgeSectionEvaluation
+import LeanFormalizations.Quasicategories.KanQuillenSliceModel
 import all LeanFormalizations.Quasicategories.RightFibrationTransportClassTests
 import all LeanFormalizations.Quasicategories.ProperRightReplacementTests
 import all LeanFormalizations.Quasicategories.RightFibrationComponentPushforwardTests

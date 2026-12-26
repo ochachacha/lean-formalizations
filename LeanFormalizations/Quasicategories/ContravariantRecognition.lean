@@ -1,9 +1,12 @@
 module
 
 public import LeanFormalizations.Quasicategories.RightAnodyneSaturation
+public import LeanFormalizations.Quasicategories.RightFibrationSliceModel
 public import Mathlib.CategoryTheory.Presentable.LocallyPresentable
 import LeanFormalizations.Quasicategories.KanAndOneSidedFibrations
 import Mathlib.CategoryTheory.Presentable.Comma
+import Mathlib.CategoryTheory.MorphismProperty.Comma
+import Mathlib.CategoryTheory.LiftingProperties.Over
 import Mathlib.CategoryTheory.Presentable.IsDiscrete
 import Mathlib.AlgebraicTopology.SimplicialSet.Presentable
 
@@ -186,7 +189,9 @@ theorem factorization_of_target (f : X ⟶ Y) (hY : rightFibrations Y.hom) :
 
 /-- The trivial fibration calculation of 2.4.23 on this slice. -/
 theorem trivial_fibrations (S : SSet.{u}) :
-    (trivialCofs S).rlp ⊓ equivalences S = (monomorphisms SSet.{u}).rlp.over (X := S) := by
+    (trivialCofs S).rlp ⊓ equivalences S =
+      (monomorphisms SSet.{u}).rlp.inverseImage (Over.forget S) := by
+  change _ = (monomorphisms SSet.{u}).rlp.over (X := S)
   have := mono_wfs S
   refine le_antisymm ?_ ?_
   · intro A B p hp
@@ -221,6 +226,7 @@ noncomputable abbrev model (h : Factors S) : ModelCategory (Over S) where
     have := mono_wfs S
     have ht : ((trivialCofs S).rlp ⊓ equivalences S) p := ⟨hp.1, hw.1⟩
     rw [trivial_fibrations] at ht
+    change (monomorphisms SSet.{u}).rlp.over (X := S) p at ht
     exact hasLiftingProperty_of_wfs i p (show Mono i from hi.1) ht
   cm5a := h
   cm5b := by

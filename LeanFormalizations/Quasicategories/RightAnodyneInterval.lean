@@ -1,6 +1,7 @@
 module
 
-public import LeanFormalizations.Quasicategories.KanQuillenSliceModel
+public import LeanFormalizations.Quasicategories.KanQuillenModel
+public import LeanFormalizations.Quasicategories.RightFibrationFinality
 public import LeanFormalizations.Quasicategories.RightAnodyneCartesianProduct
 public import LeanFormalizations.Quasicategories.KanPullbackHomotopyEquivalence
 import LeanFormalizations.Quasicategories.CofinalRestriction
